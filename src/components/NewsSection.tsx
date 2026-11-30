@@ -203,15 +203,26 @@ export default function NewsSection() {
                 style={{ height: '480px', scrollbarWidth: 'thin', scrollbarColor: 'rgba(201,168,76,0.25) transparent' }}
               >
                 {NEWS.map((item, i) => (
-                  <div key={item.id} onClick={() => setActive(i)} className="cursor-pointer">
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-pressed={active === i}
+                    className="group relative block w-full cursor-pointer text-left focus-visible:z-10 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
                     <motion.div
                       animate={{
                         borderLeftColor: active === i ? '#c9a84c' : 'rgba(201,168,76,0.1)',
-                        backgroundColor: active === i ? 'rgba(201,168,76,0.04)' : 'transparent',
                       }}
                       transition={{ duration: 0.25 }}
-                      className="border-l-2 pl-4 py-3.5 pr-3 hover:bg-gold/[0.03] transition-colors duration-200"
+                      className={`relative border-l-2 py-3.5 pl-4 pr-8 transition-[background-color,border-color] duration-300 motion-reduce:transition-none ${
+                        active === i ? 'bg-gold/[0.04]' : 'bg-transparent'
+                      } group-hover:bg-gold/[0.035]`}
                     >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-px origin-center scale-y-0 bg-gradient-to-b from-transparent via-gold to-transparent transition-transform duration-300 group-hover:scale-y-100 motion-reduce:transition-none"
+                      />
                       <div className="flex items-center gap-2 mb-1.5">
                         <span className={`font-cinzel text-[8px] px-2 py-0.5 uppercase tracking-wider ${CATEGORY_STYLE[item.category]}`}>
                           {item.category}
@@ -220,7 +231,13 @@ export default function NewsSection() {
                           {new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}
                         </span>
                       </div>
-                      <p className="font-cinzel text-[12px] text-parchment/75 leading-snug">{item.title}</p>
+                      <p
+                        className={`font-cinzel text-[12px] leading-snug transition-[color,transform] duration-300 motion-reduce:transition-none ${
+                          active === i ? 'text-gold/90' : 'text-parchment/75 group-hover:translate-x-1 group-hover:text-parchment'
+                        }`}
+                      >
+                        {item.title}
+                      </p>
                       <AnimatePresence>
                         {active === i && (
                           <motion.p
@@ -235,7 +252,7 @@ export default function NewsSection() {
                         )}
                       </AnimatePresence>
                     </motion.div>
-                  </div>
+                  </button>
                 ))}
               </div>
 

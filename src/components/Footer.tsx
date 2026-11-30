@@ -82,7 +82,7 @@ export default function Footer() {
                 <span className="font-cinzel text-[10px] text-gold/40 uppercase tracking-wider block mb-0.5">
                   Version
                 </span>
-                <span className="font-cinzel text-sm text-parchment/70">1.20.x</span>
+                <span className="font-cinzel text-sm text-parchment/70">Season 4</span>
               </div>
               <div>
                 <span className="font-cinzel text-[10px] text-gold/40 uppercase tracking-wider block mb-0.5">
