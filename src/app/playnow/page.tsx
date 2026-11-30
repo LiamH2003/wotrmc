@@ -61,6 +61,7 @@ const LAUNCHERS = [
     description: 'The simplest official route for Season 4.',
     detail: 'Technic downloads, configures, and updates the complete modpack for you.',
     icon: Download,
+    logoSrc: '/logos/technic.png',
     accent: 'bg-gold text-shadow',
     downloadUrl: 'https://www.technicpack.net/download',
     packUrl: 'https://www.technicpack.net/modpack/war-of-the-ring-season-4',
@@ -96,41 +97,83 @@ const LAUNCHERS = [
   },
   {
     id: 'prism',
-    name: 'Prism or MultiMC',
+    name: 'Prism Launcher',
     label: 'Instance Import',
-    description: 'For players who prefer separate, precisely managed instances.',
-    detail: 'Import the official ZIP to create a ready-made WOTRMC game instance.',
+    description: 'Import WOTRMC into a separate, easy-to-manage game instance.',
+    detail: 'Prism Launcher creates a separate WOTRMC instance from the official ZIP.',
     icon: Layers3,
+    logoSrc: '/logos/prism.svg',
     accent: 'bg-blue-700 text-parchment',
     downloadUrl: 'https://github.com/wotrmc-public/wotrmc-releases/releases/latest/download/WOTRMC-Prism.zip',
     packUrl: 'https://github.com/wotrmc-public/wotrmc-releases/latest',
-    downloadLabel: 'Download Prism or MultiMC ZIP',
+    downloadLabel: 'Download Prism instance ZIP',
     packLabel: 'View WOTRMC releases',
-    bestFor: 'Existing Prism or MultiMC users',
+    bestFor: 'Players who want separate, easy-to-manage game instances',
     experience: 'Intermediate',
     fileSize: 'ZIP instance archive',
-    requirements: ['Prism Launcher or MultiMC', 'Java supported by the pack', 'A Minecraft account'],
-    notes: 'Keep WOTRMC in a separate instance rather than mixing it with an existing Minecraft profile.',
+    requirements: ['Prism Launcher', 'Java supported by the pack', 'A Minecraft account'],
+    notes: 'Keep WOTRMC in its own instance, separate from your other Minecraft setups.',
     steps: [
       {
-        title: 'Download the instance ZIP',
-        body: 'Use the official WOTRMC Prism or MultiMC download link. Do not unzip the archive after it has downloaded.',
+        title: 'Download the Prism ZIP',
+        body: 'Download the official WOTRMC Prism archive from GitHub Releases. Leave the ZIP compressed.',
       },
       {
         title: 'Open Import Instance',
-        body: 'In Prism Launcher or MultiMC, choose Add Instance or Import Instance. The exact button name varies slightly between launchers.',
+        body: 'Open Prism Launcher and choose Add Instance, then Import from zip.',
       },
       {
         title: 'Choose the ZIP',
-        body: 'Select the downloaded WOTRMC-Prism.zip file. The launcher will read the instance and create a separate WOTRMC installation.',
+        body: 'Select WOTRMC-Prism.zip. Prism will create a separate WOTRMC instance and download the required files.',
       },
       {
         title: 'Check instance settings',
-        body: 'Open the instance settings and assign at least 6 GB of RAM. 8 GB is recommended for heavy worlds or a high-end shader setup.',
+        body: 'Open the instance settings and assign at least 6 GB of RAM. 8 GB is recommended.',
       },
       {
         title: 'Launch WOTRMC',
-        body: 'Start the imported instance and wait for the game to finish loading. Join through the WOTRMC server menu.',
+        body: 'Start the imported instance and wait for Minecraft to load, then join WOTRMC.',
+      },
+    ],
+  },
+  {
+    id: 'multimc',
+    name: 'MultiMC',
+    label: 'Instance Import',
+    description: 'Import the WOTRMC instance into MultiMC.',
+    detail: 'Use the same WOTRMC instance archive, with MultiMC’s import flow.',
+    icon: Layers3,
+    logoSrc: '/logos/multimc.svg',
+    accent: 'bg-blue-700 text-parchment',
+    downloadUrl: 'https://github.com/wotrmc-public/wotrmc-releases/releases/latest/download/WOTRMC-Prism.zip',
+    packUrl: 'https://github.com/wotrmc-public/wotrmc-releases/latest',
+    downloadLabel: 'Download MultiMC instance ZIP',
+    packLabel: 'View WOTRMC releases',
+    bestFor: 'Players already using MultiMC to manage Minecraft instances',
+    experience: 'Intermediate',
+    fileSize: 'ZIP instance archive',
+    requirements: ['MultiMC', 'Java supported by the pack', 'A Minecraft account'],
+    notes: 'This uses the WOTRMC Prism-compatible instance archive. Keep the pack in a separate instance.',
+    steps: [
+      {
+        title: 'Download the instance ZIP',
+        body: 'Download WOTRMC-Prism.zip from the official WOTRMC GitHub Releases page. Do not extract the archive.',
+      },
+      {
+        title: 'Open MultiMC’s import option',
+        body: 'In MultiMC, choose Add Instance, then Import from ZIP.',
+      },
+      {
+        title: 'Select the WOTRMC ZIP',
+        body: 'Choose WOTRMC-Prism.zip. MultiMC will read the archive and set up a separate instance.',
+      },
+      {
+        title: 'Set memory for the pack',
+        body: 'Open the instance settings and assign at least 6 GB of RAM. 8 GB is recommended.',
+      },
+      {
+        title: 'Launch the instance',
+        body: 'Start the WOTRMC instance, wait for the game to load, then join the server.',
       },
     ],
   },
@@ -141,6 +184,7 @@ const LAUNCHERS = [
     description: 'Import the modpack into a launcher that supports .mrpack files.',
     detail: 'The Modrinth format recreates the complete WOTRMC setup in compatible launchers.',
     icon: Package,
+    logoSrc: '/logos/modrinth.svg',
     accent: 'bg-emerald-800 text-parchment',
     downloadUrl: 'https://github.com/wotrmc-public/wotrmc-releases/releases/latest/download/WOTRMC.mrpack',
     packUrl: 'https://github.com/wotrmc-public/wotrmc-releases/latest',
@@ -181,6 +225,7 @@ const LAUNCHERS = [
     description: 'Use the WOTRMC ZIP with an existing CurseForge setup.',
     detail: 'CurseForge imports the ZIP as a custom Minecraft profile.',
     icon: Boxes,
+    logoSrc: '/logos/curseforge.svg',
     accent: 'bg-orange-800 text-parchment',
     downloadUrl: 'https://github.com/wotrmc-public/wotrmc-releases/releases/latest/download/WOTRMC-CurseForge.zip',
     packUrl: 'https://github.com/wotrmc-public/wotrmc-releases/latest',
@@ -221,6 +266,7 @@ const LAUNCHERS = [
     description: 'The legacy route for older WOTRMC servers before Season 4.',
     detail: 'This method requires manual Forge installation and correct placement of mod files.',
     icon: Hammer,
+    logoSrc: null,
     accent: 'bg-ember-dark text-parchment',
     downloadUrl: 'https://www.dropbox.com/scl/fi/09avffbifjp4dy5z8y7a1/WOTRMC-1.3.6.1-Lite.zip?rlkey=0bq8yk8ts2ptwa3gmy9k2t0je&dl=1',
     packUrl: 'https://wotrmc.com/playnow',
@@ -265,7 +311,7 @@ export default function PlayNowPage() {
       <PageHero
         eyebrow="Play Now"
         title="Download, Install, and Join"
-        subtitle="Use Technic Launcher to get the War of the Ring MC modpack installed, then enter Middle Earth with a single click."
+        subtitle="Choose your launcher, follow its setup guide, and get ready to enter Middle Earth."
         backgroundSrc="/fortress.webp"
         centerContent
         showParticles
@@ -283,10 +329,11 @@ export default function PlayNowPage() {
           </FadeIn>
 
           <FadeIn y={20}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" role="tablist" aria-label="WOTRMC download methods">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3" role="tablist" aria-label="WOTRMC download methods">
               {LAUNCHERS.map((launcher) => {
                 const Icon = launcher.icon
                 const isActive = launcher.id === activeLauncher
+                const logoSize = launcher.id === 'prism' ? 'h-7 w-24' : launcher.id === 'technic' ? 'h-9 w-9' : 'h-10 w-10'
 
                 return (
                   <button
@@ -296,7 +343,7 @@ export default function PlayNowPage() {
                     aria-selected={isActive}
                     aria-controls="launcher-guide"
                     onClick={() => setActiveLauncher(launcher.id)}
-                    className={`relative min-h-[190px] text-left border p-5 transition-all duration-300 group ${
+                    className={`relative flex h-full min-h-[190px] flex-col text-left border p-5 transition-all duration-300 group ${
                       isActive
                         ? 'border-gold/60 bg-gold/[0.08] shadow-[0_0_30px_rgba(201,168,76,0.08)]'
                         : 'border-gold/15 bg-shadow-mid hover:border-gold/35'
@@ -304,17 +351,21 @@ export default function PlayNowPage() {
                   >
                     <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-gold/40" />
                     <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-gold/40" />
-                    <div className="flex items-start justify-between gap-3 mb-5">
-                      <div className={`flex h-10 w-10 items-center justify-center border ${isActive ? 'border-gold/50 bg-gold/10 text-gold' : 'border-gold/15 text-parchment/50 group-hover:text-gold/70'}`}>
-                        <Icon className="h-5 w-5" strokeWidth={1.5} />
+                    <div className="mb-5 flex h-12 shrink-0 items-start justify-between gap-3">
+                      <div className={`flex h-12 min-w-12 items-center justify-center border px-1 ${isActive ? 'border-gold/50 bg-gold/10 text-gold' : 'border-gold/15 text-parchment/50 group-hover:text-gold/70'}`}>
+                        {launcher.logoSrc ? (
+                          <img src={launcher.logoSrc} alt="" className={`${logoSize} object-contain`} />
+                        ) : (
+                          <Icon className="h-5 w-5" strokeWidth={1.5} />
+                        )}
                       </div>
                       {launcher.id === 'technic' && (
-                        <span className="font-cinzel text-[8px] px-2 py-1 bg-gold text-shadow uppercase tracking-[0.16em]">Best Choice</span>
+                        <span className="whitespace-nowrap font-cinzel text-[8px] px-2 py-1 bg-gold text-shadow uppercase tracking-[0.16em]">Best Choice</span>
                       )}
                     </div>
-                    <h3 className="font-cinzel text-sm text-parchment uppercase tracking-[0.12em] mb-2">{launcher.name}</h3>
-                    <p className="font-garamond text-parchment/50 text-sm leading-relaxed">{launcher.description}</p>
-                    <div className={`mt-4 flex items-center gap-2 font-cinzel text-[9px] uppercase tracking-[0.18em] ${isActive ? 'text-gold' : 'text-parchment/30'}`}>
+                    <h3 className="mb-2 min-h-10 font-cinzel text-sm leading-5 text-parchment uppercase tracking-[0.12em]">{launcher.name}</h3>
+                    <p className="min-h-[4.5rem] font-garamond text-parchment/50 text-sm leading-relaxed">{launcher.description}</p>
+                    <div className={`mt-auto flex items-center gap-2 pt-4 font-cinzel text-[9px] uppercase tracking-[0.18em] ${isActive ? 'text-gold' : 'text-parchment/30'}`}>
                       <span>{isActive ? 'Selected' : 'View guide'}</span>
                       <ArrowRight className="h-3 w-3" />
                     </div>
@@ -322,6 +373,9 @@ export default function PlayNowPage() {
                 )
               })}
             </div>
+            <p className="mt-4 text-right font-garamond text-xs text-parchment/30">
+              The <a href="https://github.com/PrismLauncher/PrismLauncher" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-parchment/60">Prism Launcher logo</a> is by its contributors under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-parchment/60">CC BY-SA 4.0</a>. Other logos identify their respective launchers.
+            </p>
           </FadeIn>
 
           <motion.div
@@ -338,7 +392,22 @@ export default function PlayNowPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-8 pb-7 border-b border-gold/10">
                   <div>
                     <p className="font-cinzel text-gold/50 text-[10px] uppercase tracking-[0.25em] mb-2">{selectedLauncher.label}</p>
-                    <h3 className="font-cinzel-decorative text-3xl md:text-4xl text-parchment">{selectedLauncher.name}</h3>
+                    <div className="flex min-w-0 items-center gap-3">
+                      {selectedLauncher.logoSrc ? (
+                        <img
+                          src={selectedLauncher.logoSrc}
+                          alt=""
+                          className={`${selectedLauncher.id === 'prism' ? 'h-8 w-24' : selectedLauncher.id === 'technic' ? 'h-9 w-9' : 'h-10 w-10'} object-contain`}
+                        />
+                      ) : (
+                        <selectedLauncher.icon className="h-8 w-8 text-gold" strokeWidth={1.5} />
+                      )}
+                      <h3 className={`font-cinzel-decorative text-parchment ${
+                        selectedLauncher.id === 'technic' || selectedLauncher.id === 'prism'
+                          ? 'whitespace-nowrap text-xl sm:text-2xl'
+                          : 'text-3xl md:text-4xl'
+                      }`}>{selectedLauncher.name}</h3>
+                    </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <a
