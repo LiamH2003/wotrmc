@@ -5,12 +5,21 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 
-const links = [
+type NavLink = {
+  label: string
+  href: string
+  highlight?: boolean
+  cta?: boolean
+  external?: boolean
+}
+
+const links: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Play Now', href: '/playnow' },
   { label: 'Store', href: '/store' },
   { label: 'Info', href: '/info' },
   { label: 'Discord', href: 'https://discord.gg/wotrmc', highlight: true, external: true },
+  { label: 'Map of Arda', href: 'https://new.wotrmc.com/map/#2031/951/2.14', cta: true, external: true },
 ]
 
 export default function Nav() {
@@ -57,7 +66,17 @@ export default function Nav() {
 
         <div className="hidden md:flex items-center gap-7">
           {links.map((link) =>
-            link.highlight ? (
+            link.cta ? (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center border border-gold/70 bg-gold hover:bg-gold-light px-5 py-2 font-cinzel font-bold text-shadow text-[10px] uppercase tracking-[0.2em] transition-colors duration-300"
+              >
+                {link.label}
+              </a>
+            ) : link.highlight ? (
               <a
                 key={link.label}
                 href={link.href}
@@ -101,16 +120,31 @@ export default function Nav() {
             className="md:hidden bg-shadow/97 border-t border-gold/15 overflow-hidden backdrop-blur-md"
           >
             <div className="px-6 py-5 flex flex-col gap-5">
-              {links.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="font-cinzel text-xs uppercase tracking-[0.2em] text-parchment/70 hover:text-gold transition-colors duration-300"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {links.map((link) =>
+                link.external ? (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                    className={link.cta
+                      ? 'inline-flex items-center justify-center self-start border border-gold/70 bg-gold hover:bg-gold-light px-5 py-2 font-cinzel font-bold text-shadow text-[10px] uppercase tracking-[0.2em] transition-colors duration-300'
+                      : 'font-cinzel text-xs uppercase tracking-[0.2em] text-parchment/70 hover:text-gold transition-colors duration-300'}
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="font-cinzel text-xs uppercase tracking-[0.2em] text-parchment/70 hover:text-gold transition-colors duration-300"
+                  >
+                    {link.label}
+                  </Link>
+                )
+              )}
             </div>
           </motion.div>
         )}

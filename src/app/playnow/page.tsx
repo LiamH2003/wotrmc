@@ -25,30 +25,33 @@ import Footer from '@/components/Footer'
 
 const PACKS = [
   {
-    name: 'Season 4',
-    version: 'Alpha',
-    description: 'The current WOTRMC release. It is open to everyone and is actively being tested, so bugs can occur.',
-    tag: 'Recommended',
+    name: 'Standard Pack',
+    version: 'Season 4 Alpha',
+    description: 'The current standard WOTRMC build. It is open to everyone and in active testing, so bugs may occur.',
+    tag: 'Available Now',
     tagColor: 'bg-gold text-shadow',
-    servers: ['Conquest of Arda'],
+    available: true,
+    availability: 'Playable now on Conquest of Arda',
     icon: Shield,
   },
   {
-    name: 'Older Lite Pack',
-    version: 'Legacy',
-    description: 'A legacy 1.7.10 setup with core mods, Weather, and extra building mods for older servers.',
-    tag: 'Two Servers',
-    tagColor: 'bg-emerald-800 text-parchment',
-    servers: ['Conquest of Arda', 'Middle-earth: Reborn'],
+    name: 'Heavy Pack',
+    version: 'Coming Soon',
+    description: 'The Heavy Pack is not available yet. We will share more details when it is ready.',
+    tag: 'Coming Soon',
+    tagColor: 'bg-blue-700 text-parchment',
+    available: false,
+    availability: 'Build coming soon',
     icon: Axe,
   },
   {
-    name: 'Older Reborn Pack',
-    version: 'Legacy',
-    description: 'A trimmed 1.7.10 pack with no Weather or Chisel, designed for smoother legacy multiplayer.',
-    tag: 'Reborn Only',
-    tagColor: 'bg-blue-700 text-parchment',
-    servers: ['Middle-earth: Reborn'],
+    name: 'Experimental Pack',
+    version: 'Coming Soon',
+    description: 'The Experimental Pack is not available yet. We will share more details when it is ready.',
+    tag: 'Coming Soon',
+    tagColor: 'bg-emerald-800 text-parchment',
+    available: false,
+    availability: 'Build coming soon',
     icon: Flame,
   },
 ]
@@ -504,9 +507,9 @@ export default function PlayNowPage() {
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
         <div className="max-w-6xl mx-auto px-6">
           <FadeIn className="text-center mb-16">
-            <p className="font-cinzel text-gold/50 text-[11px] uppercase tracking-[0.35em] mb-3">Know Your Version</p>
-            <h2 className="font-cinzel-decorative text-4xl md:text-5xl text-parchment">Choose the Right Realm</h2>
-            <p className="font-garamond italic text-parchment/40 mt-3 text-lg">Season 4 is the current release. The older packs use Minecraft 1.7.10 and should only be used for the legacy servers they support.</p>
+            <p className="font-cinzel text-gold/50 text-[11px] uppercase tracking-[0.35em] mb-3">Choose Your Build</p>
+            <h2 className="font-cinzel-decorative text-4xl md:text-5xl text-parchment">Choose the Right Build</h2>
+            <p className="font-garamond italic text-parchment/40 mt-3 text-lg">The Standard Pack is the only build available for Season 4 Alpha right now. Heavy and experimental builds are coming soon.</p>
           </FadeIn>
 
           <div className="grid gap-5 lg:grid-cols-3">
@@ -527,13 +530,9 @@ export default function PlayNowPage() {
                   <p className="font-cinzel text-[10px] text-gold/40 uppercase tracking-[0.25em] mb-4">{pack.version}</p>
                   <p className="font-garamond text-parchment/55 leading-relaxed mb-6 text-sm">{pack.description}</p>
 
-                  <div className="space-y-2">
-                    {pack.servers.map((server) => (
-                      <div key={server} className="flex items-center gap-2 text-parchment/70 text-sm font-cinzel">
-                        <span className="h-2 w-2 rounded-full bg-gold/60 block" />
-                        <span>{server}</span>
-                      </div>
-                    ))}
+                  <div className="flex items-center gap-2 text-parchment/70 text-sm font-cinzel">
+                    <span className={`h-2 w-2 rounded-full block ${pack.available ? 'bg-gold/60' : 'bg-parchment/25'}`} />
+                    <span>{pack.availability}</span>
                   </div>
                 </article>
               </FadeIn>

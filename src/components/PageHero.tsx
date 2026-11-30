@@ -9,6 +9,7 @@ interface PageHeroProps {
   subtitle?: string
   className?: string
   backgroundSrc?: string
+  darkenBackground?: boolean
   centerContent?: boolean
   showParticles?: boolean
 }
@@ -19,6 +20,7 @@ export default function PageHero({
   subtitle,
   className = '',
   backgroundSrc,
+  darkenBackground = false,
   centerContent = false,
   showParticles = false,
 }: PageHeroProps) {
@@ -27,6 +29,9 @@ export default function PageHero({
       className={`relative overflow-hidden bg-shadow ${centerContent ? 'min-h-screen flex items-center justify-center' : 'pt-36 pb-20'} ${className}`}
       style={backgroundSrc ? { backgroundImage: `url(${backgroundSrc})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}
     >
+      {backgroundSrc && darkenBackground && (
+        <div className="pointer-events-none absolute inset-0 bg-black/35" aria-hidden="true" />
+      )}
       <div
         className="absolute inset-0 opacity-30"
         style={{ background: 'radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.12) 0%, transparent 70%)' }}
